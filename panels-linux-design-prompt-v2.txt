@@ -1,0 +1,420 @@
+============================================================
+  COMIC READER FOR LINUX — UI/UX DESIGN PROMPT v2
+  Based on visual analysis of the Panels.app iPad screenshot
+============================================================
+
+
+------------------------------------------------------------
+WHAT YOU ARE BUILDING
+------------------------------------------------------------
+A Linux desktop comic reader that mirrors the UI/UX of
+Panels.app. The app has two main surfaces:
+
+  1. READER VIEW   — where the user reads a comic
+  2. LIBRARY VIEW  — where the user browses their collection
+
+This prompt focuses heavily on the Reader View because that
+is what the screenshot shows in full detail.
+
+
+------------------------------------------------------------
+COLOR PALETTE (extracted from screenshot)
+------------------------------------------------------------
+Background (app chrome):     #1C1C1E  (near-black, warm dark)
+Toolbar background:          #1C1C1E  (same, no contrast seam)
+Dropdown/menu background:    #2C2C2E  (slightly lighter dark gray)
+Dropdown menu border:        #3A3A3C  (subtle gray separator)
+Menu item text:              #FFFFFF  (pure white, regular weight)
+Menu header text:            #8E8E93  (muted gray, "Reading mode" label)
+Menu checkmark:              #FFFFFF  (white tick for active option)
+Menu icon tint:              #8E8E93  (gray for small right-arrow icons)
+Bottom scrubber background:  #000000  (solid black strip)
+Bottom scrubber page num:    #FFFFFF  (white label under each thumbnail)
+Bottom status bar bg:        #000000  (full-width black bar at very bottom)
+Status bar text:             #8E8E93  (gray, "Time reading:" and "Page: 7 of 44")
+Active page highlight
+  (scrubber):                White border ~2px around selected thumbnail
+Close button (X):            #3A3A3C  circle background, white X icon
+Top bar title text:          #FFFFFF  bold, centered
+
+
+------------------------------------------------------------
+TYPOGRAPHY (from screenshot)
+------------------------------------------------------------
+All UI chrome text uses the system default Apple SF Pro
+(on Linux: use "Inter" or "Noto Sans" as the closest match).
+
+Font sizes observed:
+  - Top bar comic title:          ~15px, semibold, white
+  - Dropdown section header
+    ("Reading mode"):             ~12px, regular, gray #8E8E93
+  - Dropdown menu items
+    (Standard, Fill screen…):    ~15px, regular, white
+  - Bottom scrubber page nums:   ~11px, regular, white
+  - Status bar text
+    (Time reading / Page X of Y):~12px, regular, gray #8E8E93
+
+No decorative or display fonts anywhere. Everything is clean
+system-UI sans-serif. Font weight never exceeds semibold in
+any UI element.
+
+
+------------------------------------------------------------
+READER VIEW — FULL LAYOUT
+------------------------------------------------------------
+
+The reader takes up 100% of the window. There is NO sidebar,
+NO persistent toolbar. The comic fills the entire screen.
+
+The layout from top to bottom:
+
+  ┌─────────────────────────────────────────────────────┐
+  │  TOP BAR (always visible, ~44px tall)               │
+  ├─────────────────────────────────────────────────────┤
+  │                                                     │
+  │                                                     │
+  │           COMIC CONTENT AREA                        │
+  │       (fills remaining height)                      │
+  │                                                     │
+  │                                                     │
+  ├─────────────────────────────────────────────────────┤
+  │  PAGE SCRUBBER / THUMBNAIL STRIP (~120px tall)      │
+  ├─────────────────────────────────────────────────────┤
+  │  STATUS BAR (~28px tall)                            │
+  └─────────────────────────────────────────────────────┘
+
+
+------------------------------------------------------------
+TOP BAR — EXACT SPEC
+------------------------------------------------------------
+Height: ~44px
+Background: #1C1C1E (same as app chrome, no border/shadow)
+Padding: 0 16px
+
+Left side:
+  - Circular close/back button (~28px diameter)
+  - Background: #3A3A3C
+  - Icon: white "×" symbol, ~14px
+  - Clicking this returns to the Library View
+
+Center:
+  - Comic title text, e.g. "NASA FirstWoman STORY"
+  - Font: ~15px, semibold, white
+  - Truncated with ellipsis if too long
+
+Right side (left to right):
+  - "···" (three-dot) overflow/more button
+  - A small square badge showing view mode, e.g. "PV"
+    (Panel View). Background: dark gray, white text, ~11px
+    monospace-style. Rounded corners ~4px.
+  - A circular icon button (smiley/settings icon, ~28px)
+
+All right-side buttons are spaced ~8px apart.
+
+
+------------------------------------------------------------
+COMIC CONTENT AREA — EXACT SPEC
+------------------------------------------------------------
+This area fills all space between the top bar and scrubber.
+
+In the screenshot the reading mode is DOUBLE PAGE (two pages
+side by side, split vertically down the center).
+
+  - Left half shows one comic page
+  - Right half shows the next comic page
+  - There is a thin dark gap (~2–4px) between the two pages
+  - Pages are scaled to fill the available height (fit height
+    mode), with black letterboxing on sides if needed
+  - Background behind/around pages: pure black #000000
+  - No visible controls overlaid on the comic itself
+
+Touch/click zones:
+  - Left edge (~80px wide): go to previous page/spread
+  - Right edge (~80px wide): go to next page/spread
+  - Center: no action (reserved for reading)
+
+
+------------------------------------------------------------
+PAGE SCRUBBER STRIP — EXACT SPEC
+------------------------------------------------------------
+Height: ~120px
+Background: #000000
+Position: directly above the status bar
+
+Contents:
+  - Horizontally scrollable strip of page thumbnails
+  - Each thumbnail is ~80px wide × ~100px tall
+  - Thumbnails have ~4px gap between them
+  - Each thumbnail has its page number centered below it
+    in white ~11px text
+  - Currently active page thumbnail has a white border
+    (~2px) around it and appears slightly brighter/larger
+  - Non-active thumbnails appear at normal opacity (~85%)
+  - Thumbnails are the actual rendered comic pages scaled
+    down (not icons or placeholders)
+  - The strip scrolls so the current page is always visible
+    and roughly centered
+
+
+------------------------------------------------------------
+STATUS BAR — EXACT SPEC
+------------------------------------------------------------
+Height: ~28px
+Background: #000000
+Full width
+
+Left side:
+  - "Time reading: 11:22" in ~12px gray #8E8E93
+
+Right side:
+  - "Page: 7 of 44" in ~12px gray #8E8E93
+
+No other elements. No borders. Flush with the bottom of
+the window.
+
+
+------------------------------------------------------------
+DROPDOWN MENU (Reading Mode) — EXACT SPEC
+------------------------------------------------------------
+This appears when the user taps the top-right menu/settings
+button. It is a floating dropdown panel, NOT a full-screen
+modal.
+
+Position: top-right, anchored below the top bar right buttons
+Width: ~360px total, split into two equal columns (~180px each)
+Background: #2C2C2E
+Border radius: ~12px
+Shadow: soft dark shadow, ~16px blur
+No visible border stroke
+
+HEADER ROW (spans full width):
+  - Text: "Reading mode"
+  - Font: ~12px, regular, gray #8E8E93
+  - Padding: 12px 16px 8px
+
+LEFT COLUMN items (tappable rows):
+  - Standard
+  - Fill screen
+  - Adjust to orientation
+  - Vertical scroll
+  - ✓ Page Curl         ← active item, has white checkmark on left
+  - Horizontal cont scroll
+
+RIGHT COLUMN items (tappable rows):
+  - Presets
+  - Configure Reader   (has a small square icon on right)
+  - Image Filters      (has a right-arrow chevron)
+  - Enable Incognito   (has an infinity/loop icon on right)
+  - Reverse reading    (has a small square icon on right)
+    direction
+  - Reader settings    (has a gear icon on right)
+
+Each menu row:
+  - Height: ~40px
+  - Padding: 0 16px
+  - Font: ~15px, regular, white
+  - Divider between rows: 1px line, #3A3A3C, left-indented
+    by 16px (no full-width dividers)
+  - A vertical divider (~1px, #3A3A3C) separates left and
+    right columns down the middle
+  - Active item (Page Curl) shows a white "✓" to its left
+  - Items with sub-menus show a "›" chevron on the right
+  - Items with toggles show the toggle icon on the right
+
+Dismiss: clicking anywhere outside the menu closes it.
+
+
+------------------------------------------------------------
+READING MODES (full list, from the menu)
+------------------------------------------------------------
+1. Standard
+   Single page, centered, scaled to fit screen.
+
+2. Fill Screen
+   Page scaled up to fill 100% of screen width and height.
+   May crop edges slightly.
+
+3. Adjust to Orientation
+   Automatically switches between single and double page
+   based on window width/aspect ratio.
+
+4. Vertical Scroll
+   All pages stacked top-to-bottom. User scrolls down
+   continuously. For manhwa/webtoon content.
+
+5. Page Curl (default in screenshot)
+   Pages turn with a curl/fold animation from right to left.
+   Mimics a physical book page turn.
+
+6. Horizontal Continuous Scroll
+   Pages arranged left to right. User scrolls horizontally.
+   No discrete page jumps.
+
+
+------------------------------------------------------------
+CONFIGURE READER SUB-PANEL (from "Configure Reader" item)
+------------------------------------------------------------
+When tapped, opens a settings sub-panel with options:
+  - Page fit: Fit Width / Fit Height / Fill
+  - Reading direction: Left-to-Right / Right-to-Left
+  - Page layout: Single / Double / Auto
+  - Transition animation: None / Slide / Curl
+  - Background color: Black / White / Gray / Custom
+
+Each option uses a segmented control or radio button row,
+consistent with the dark menu styling.
+
+
+------------------------------------------------------------
+IMAGE FILTERS SUB-PANEL
+------------------------------------------------------------
+Slider controls for:
+  - Brightness  (default: center/0)
+  - Contrast    (default: center/0)
+  - Sharpen     (toggle + slider)
+  - Remove white borders (toggle)
+  - Invert colors (toggle, useful for night reading)
+
+
+------------------------------------------------------------
+LIBRARY VIEW — SPEC
+------------------------------------------------------------
+(This screen is not shown in the screenshot but is inferred
+from Panels.app behavior and the top bar's back navigation.)
+
+Layout: Full-window grid. No sidebar on iPad/tablet-style
+layouts. On wider desktop windows, an optional sidebar can
+appear on the left.
+
+Background: #1C1C1E (same dark tone as reader chrome)
+
+Top bar in Library:
+  - App name or "Library" title, centered
+  - Right side: search icon, sort/filter icon, add library icon
+  - Same height and color as reader top bar
+
+Comic Grid:
+  - Uniform grid of cover cards
+  - Card size: ~160–200px wide, aspect ratio ~2:3 (portrait)
+  - Card background: #2C2C2E
+  - Cover image fills the card completely
+  - Below cover: comic title in ~12px white, 1 line truncated
+  - Progress bar: 3px tall, accent color (blue or orange),
+    at the very bottom edge of the card
+  - Unread dot: small filled circle, top-right corner of cover
+  - Border radius on cards: ~8px
+  - Gap between cards: ~12px
+  - Grid padding: 16px all sides
+
+Hover/focus state on card:
+  - Slight brightness increase on cover
+  - "Open" button fades in over the bottom quarter of the
+    cover (dark gradient overlay + white "Open" text)
+
+Context menu on right-click:
+  - Open
+  - Mark as Read / Unread
+  - Add to Favorites
+  - Edit Metadata
+  - Move to…
+  - Delete
+  Styled the same as the reader dropdown: dark bg, white text,
+  12px border radius, soft shadow.
+
+Empty state:
+  - Centered icon (e.g. open book outline) in gray
+  - Text: "No Comics Yet" in ~17px semibold white
+  - Subtext: "Import comics to start reading" in ~14px gray
+  - Button: "Add Comics" — filled, accent color background,
+    white text, ~14px semibold, 10px border radius
+
+
+------------------------------------------------------------
+IMPORT FLOW
+------------------------------------------------------------
+- Drag and drop files/folders directly onto the library grid
+- File picker also accessible from top bar "+" button
+- Supported formats: CBR, CBZ, PDF, EPUB, 7z
+- On import, app reads ComicInfo.xml if present inside archive
+  to auto-populate: title, series, issue number, publisher,
+  year, genre, summary, cover image
+- If no metadata found, app shows Edit Metadata sheet:
+    A bottom sheet (slides up from bottom) containing:
+    - Cover image preview (tappable to change)
+    - Text fields: Title, Series, Issue #, Year, Publisher
+    - Tag field: Genre (comma separated)
+    - Text area: Summary
+    - Save / Cancel buttons at bottom
+    Sheet background: #2C2C2E, top drag handle bar
+- Progress during batch import: thin accent-colored progress
+  bar below the top bar (not a modal, non-blocking)
+
+
+------------------------------------------------------------
+OPDS SERVER INTEGRATION
+------------------------------------------------------------
+Accessible from Library top bar via a "Servers" or cloud icon.
+
+Add Server sheet:
+  - Server URL text field
+  - Username field (optional)
+  - Password field (optional)
+  - "Connect" button
+
+Once connected, server appears in a sidebar/section as a
+named library source. Tapping it opens an in-app browser
+showing the OPDS catalog as a navigable folder tree.
+
+Comic entries in OPDS view look identical to local library
+cards. A small cloud icon overlaid on the card indicates
+it is a remote/streaming source.
+
+Streaming: comics open directly without full download.
+Pages load progressively as the user reads.
+
+
+------------------------------------------------------------
+KEYBOARD SHORTCUTS (Desktop Linux)
+------------------------------------------------------------
+→  or  L       Next page
+←  or  H       Previous page
+F               Toggle fullscreen
+Esc             Exit reader, return to library
+M               Open reading mode dropdown
++  /  =         Zoom in
+-               Zoom out
+0               Reset zoom to fit
+G               Open page scrubber / go to page
+Ctrl + ,        Open settings
+
+
+------------------------------------------------------------
+TECH STACK OPTIONS FOR LINUX
+------------------------------------------------------------
+Option A — GTK4 + libadwaita
+  Best native Linux look. Follows system dark/light theme.
+  Best for GNOME desktops (Ubuntu, Fedora).
+  Use libarchive for CBR/CBZ/7z extraction.
+  Use poppler for PDF rendering.
+
+Option B — Qt6 / QML
+  Cross-distro. Works on KDE, XFCE, and non-GNOME desktops.
+  Custom-style to match the dark #1C1C1E theme above.
+
+Option C — Tauri v2 (Rust + React/TypeScript + Tailwind)
+  Recommended if you are comfortable with web tech.
+  Rust backend handles: file I/O, archive extraction,
+  OPDS HTTP client, metadata parsing.
+  React frontend implements all UI described in this doc.
+  CSS variables map directly to the color palette above.
+  Use Tauri's fs, dialog, and shell plugins for file access.
+
+Archive extraction: libarchive (C) or zip/tar/sevenz crates
+  (Rust) for CBZ/CBR/7z.
+PDF rendering: pdfium-render crate (Rust) or poppler.
+Image rendering: image crate (Rust) + canvas/img in frontend.
+
+
+============================================================
+END OF DESIGN PROMPT v2
+============================================================

@@ -1,0 +1,210 @@
+============================================================
+  COMIC READER FOR LINUX — UI/UX DESIGN PROMPT
+  (Panels.app equivalent, Linux-native)
+============================================================
+
+------------------------------------------------------------
+APP OVERVIEW
+------------------------------------------------------------
+Build a native Linux desktop comic reader for DRM-free
+formats: CBR, CBZ, PDF, EPUB, 7z. The app has two primary
+surfaces — a Library View and a Reader View. Design
+philosophy: clean, dark-first, content-forward. The comics
+are the hero; the UI stays out of the way.
+
+
+------------------------------------------------------------
+GLOBAL DESIGN LANGUAGE
+------------------------------------------------------------
+- Theme: Dark mode by default, with a light mode toggle.
+  Dark background: #111111. Light background: #F5F5F5.
+  Accent color: user-configurable, default warm amber/orange
+  #E8873A.
+
+- Typography: System sans-serif (Inter or Noto Sans).
+  Headings bold. Metadata secondary in muted gray.
+
+- Border radius: 10–12px on cards, 6px on buttons/inputs.
+
+- Shadows: Subtle elevation shadows on cards and panels.
+  No heavy drop shadows.
+
+- Animations: 200ms ease transitions on hover states, view
+  switches, and panel navigation.
+
+
+------------------------------------------------------------
+1. LIBRARY VIEW (MAIN SCREEN)
+------------------------------------------------------------
+
+LAYOUT
+- 2-panel layout: narrow left sidebar (~220px) + main
+  content area.
+- Left sidebar is collapsible.
+- Main area is a scrollable grid of comic covers.
+
+LEFT SIDEBAR
+- App logo/icon at top.
+- Navigation links: All Comics, Reading, Completed,
+  Favorites, Recently Added.
+- Libraries section below nav — lists local folders and
+  cloud sources (Dropbox, OPDS servers). Each entry has a
+  small folder icon and name.
+- "+ Add Library" button at bottom of the libraries list.
+- Bottom of sidebar: Settings gear icon, user avatar /
+  premium badge.
+
+MAIN CONTENT AREA — TOOLBAR
+- Search bar (left-aligned).
+- View toggle: Grid / List.
+- Sort dropdown: Title, Date Added, Last Read, Publisher.
+- Filter button: genre, publisher, read status.
+
+MAIN CONTENT AREA — GRID VIEW (default)
+- Comic cover thumbnails in a responsive uniform grid.
+- User-configurable column count (3–6 columns).
+- Each card shows: cover art (fills card), title below in
+  small text, subtle progress bar at the bottom of the card
+  (% read), unread badge (dot) in the top-right corner of
+  the cover.
+- Hover state: slight scale-up (1.03×), show a "Read"
+  button overlay at the bottom of the cover.
+- Right-click context menu: Open, Mark as Read, Add to
+  Favorites, Edit Metadata, Delete.
+- Folder/Series grouping: option to group comics into series
+  stacks with a stacked card visual and a count badge.
+
+MAIN CONTENT AREA — LIST VIEW
+- One row per comic.
+- Columns: small thumbnail (left), title, series, publisher,
+  date added, progress bar, last read date.
+
+
+------------------------------------------------------------
+2. READER VIEW (FULL SCREEN)
+------------------------------------------------------------
+Triggered when the user opens a comic. Covers the full
+window; library UI is hidden.
+
+LAYOUT
+- Full-bleed comic page display in center.
+- Thin top bar (auto-hides after 2s of inactivity, reappears
+  on mouse move): comic title, current page / total pages,
+  back-to-library button, settings icon.
+- Thin bottom bar (auto-hides same way): scrubber/timeline
+  slider with page thumbnails on hover, prev/next arrows,
+  reading mode switcher.
+
+READING MODES
+1. Single Page — one page centered, letterboxed to fit.
+2. Double Page — two pages side by side for widescreen.
+3. Vertical Scroll (Webtoon/Manhwa mode) — pages stacked
+   top-to-bottom, continuous scroll.
+4. Panel-by-Panel (Panels View) — auto-detects individual
+   panels using image segmentation; navigates one panel at
+   a time with a smooth pan-zoom animation. Left/right arrow
+   or swipe steps through panels.
+
+CONTROLS
+- Left/Right arrow keys or click left/right edge zones for
+  page turn.
+- Scroll wheel for zoom or vertical scroll
+  (context-sensitive by reading mode).
+- F key: toggle fullscreen.
+- M key: open reading settings modal.
+
+READING SETTINGS MODAL (slide-in panel from right)
+- Page turn animation: None / Slide / Curl.
+- Scroll direction (vertical mode): Top-to-bottom /
+  Bottom-to-top (for manga).
+- Zoom level: Fit Width / Fit Height / Custom %.
+- Image filters: Brightness, Contrast, Sharpen toggle,
+  Remove White Borders toggle.
+- Background color behind pages: Black / White / Gray.
+- Reading direction: Left-to-Right / Right-to-Left (manga).
+
+
+------------------------------------------------------------
+3. SETTINGS SCREEN
+------------------------------------------------------------
+Accessible from sidebar. Full-page settings with categorized
+sections:
+
+- General: Theme (dark/light/system), accent color picker,
+  language.
+- Library: Default import folder, auto-scan on launch,
+  metadata source preferences.
+- Reader: Default reading mode per format (e.g. CBZ →
+  single page, Webtoon → vertical scroll), default zoom.
+- Cloud / OPDS: Manage connected accounts (Dropbox, OPDS
+  server URLs with credentials).
+- Privacy: Lock specific folders/comics with password using
+  the system keyring.
+- About / Licenses.
+
+
+------------------------------------------------------------
+4. METADATA & IMPORT FLOW
+------------------------------------------------------------
+- Drag-and-drop files or folders onto the library window
+  to import.
+- On import, read ComicInfo.xml (if present inside archive)
+  and auto-fill: title, series, issue #, publisher, year,
+  genre, summary.
+- If metadata is missing, show an Edit Metadata dialog:
+  cover art (drag new image or auto-fetch), title, series,
+  issue number, year, publisher, genre tags, summary text
+  area.
+- Progress indicator during large batch imports: bottom
+  status bar or toast notification.
+
+
+------------------------------------------------------------
+5. OPDS INTEGRATION PANEL
+------------------------------------------------------------
+- Add OPDS server by URL, with optional username/password.
+- Browser UI inside the app: navigate the OPDS catalog like
+  a file tree — categories, series, individual entries.
+- Stream comics without a full download (progressive load
+  while reading).
+- Search within OPDS catalog.
+
+
+------------------------------------------------------------
+6. UI STATES
+------------------------------------------------------------
+- Empty library: Centered illustration + "Add your first
+  comic" CTA button.
+- Loading covers: Skeleton shimmer placeholders in grid.
+- Search results: Filtered grid with highlighted matching
+  text.
+- Error (corrupt file): Inline error card with retry option.
+- Sync in progress: Subtle spinner + "Syncing…" in the
+  status bar.
+
+
+------------------------------------------------------------
+7. TECH STACK RECOMMENDATIONS FOR LINUX
+------------------------------------------------------------
+Option A — Native GTK4 + libadwaita
+  Follows GNOME HIG, respects system theme (dark/light)
+  automatically, best integration on Ubuntu/Fedora/Arch.
+
+Option B — Qt6 / QML
+  Cross-distro, works well on KDE and non-GNOME desktops,
+  good for custom animated UI.
+
+Option C — Tauri (Rust backend + React/Tailwind frontend)
+  Best if you prefer web tech. Rust handles: file I/O,
+  archive extraction (CBR/CBZ/7z), OPDS HTTP client.
+  React/Tailwind handles all UI described above.
+
+Archive handling library: libarchive (C) or the `compress`
+crate (Rust) for CBR/CBZ/7z extraction.
+PDF rendering: poppler (GTK) or pdfium (cross-platform).
+EPUB parsing: custom or epub crate (Rust).
+
+
+============================================================
+END OF DESIGN PROMPT
+============================================================
